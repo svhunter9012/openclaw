@@ -1,5 +1,4 @@
 import "./reply.directive.directive-behavior.e2e-mocks.js";
-import { formatXHighModelHint } from "./thinking.js";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { describe, expect, it, vi } from "vitest";
@@ -15,6 +14,7 @@ import {
   withTempHome,
 } from "./reply.directive.directive-behavior.e2e-harness.js";
 import { getReplyFromConfig } from "./reply.js";
+import { formatXHighModelHint } from "./thinking.js";
 
 async function writeSkill(params: { workspaceDir: string; name: string; description: string }) {
   const { workspaceDir, name, description } = params;
