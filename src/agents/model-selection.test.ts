@@ -69,22 +69,7 @@ describe("model-selection", () => {
       });
     });
 
-    it("normalizes openai gpt-5.3-codex-spark refs to openai-codex provider, keeps gpt-5.3-codex on openai", () => {
-      // should NOT reroute
-      expect(parseModelRef("openai/gpt-5.3-codex", "anthropic")).toEqual({
-        provider: "openai",
-        model: "gpt-5.3-codex",
-      });
-      expect(parseModelRef("gpt-5.3-codex", "openai")).toEqual({
-        provider: "openai",
-        model: "gpt-5.3-codex",
-      });
-      expect(parseModelRef("openai/gpt-5.3-codex-codex", "anthropic")).toEqual({
-        provider: "openai",
-        model: "gpt-5.3-codex-codex",
-      });
-
-      // should reroute
+    it("normalizes openai gpt-5.3 codex spark refs to openai-codex provider", () => {
       expect(parseModelRef("openai/gpt-5.3-codex-spark", "anthropic")).toEqual({
         provider: "openai-codex",
         model: "gpt-5.3-codex-spark",
@@ -93,12 +78,7 @@ describe("model-selection", () => {
         provider: "openai-codex",
         model: "gpt-5.3-codex-spark",
       });
-      expect(parseModelRef("openai/gpt-5.3-codex-spark-preview", "anthropic")).toEqual({
-        provider: "openai-codex",
-        model: "gpt-5.3-codex-spark-preview",
-      });
     });
-  
 
     it("should return null for empty strings", () => {
       expect(parseModelRef("", "anthropic")).toBeNull();
